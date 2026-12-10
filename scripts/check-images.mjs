@@ -1,6 +1,7 @@
 // Checks the photo rules (see docs/images.md). Passes when there are no photos.
 // 1. Every photo file in public/images has exactly one registry entry (src/content/photos.json) with a
-//    credit from Unsplash or Pexels, and every entry points to a file that exists.
+//    credit from Unsplash or Pexels, or a studio-owned team portrait, and every entry points to a file
+//    that exists.
 // 2. Every registered slot is used exactly once in src/, as slot="<id>". A slot marked "pending": true
 //    is registered ahead of the page that will use it: it may be unused, but not used (the page issue
 //    removes the flag when it starts using the photo).
@@ -17,7 +18,7 @@ const sourceDir = path.join(root, config.sourceDir);
 const srcDir = path.join(root, "src");
 const registryFile = path.join(root, "src", "content", "photos.json");
 const scanExtensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".md", ".mdx", ".json", ".css"]);
-const licenses = { unsplash: "Unsplash License", pexels: "Pexels License" };
+const licenses = { unsplash: "Unsplash License", pexels: "Pexels License", studio: "Owned by SmartxDreams" };
 
 async function walk(dir, keep) {
   try {
@@ -50,9 +51,18 @@ for (const entry of entries) {
   if (slots.has(entry.slot)) problems.push(`slot "${entry.slot}" is registered more than once`);
   slots.add(entry.slot);
   const c = entry.credit ?? {};
-  if (!c.photographer || !c.profileUrl || !c.photoUrl) problems.push(`slot "${entry.slot}" has an incomplete credit`);
-  if (licenses[c.source] !== c.license) {
-    problems.push(`slot "${entry.slot}" must be from Unsplash or Pexels under its own license (got ${c.source} / ${c.license})`);
+  if (c.source === "studio") {
+    if (c.photographer !== "SmartxDreams" || c.license !== licenses.studio) {
+      problems.push(`slot "${entry.slot}" studio portrait must be credited as owned by SmartxDreams`);
+    }
+    if (!entry.src.startsWith("/images/team/")) {
+      problems.push(`slot "${entry.slot}" studio portraits belong under /images/team/`);
+    }
+  } else {
+    if (!c.photographer || !c.profileUrl || !c.photoUrl) problems.push(`slot "${entry.slot}" has an incomplete credit`);
+    if (licenses[c.source] !== c.license) {
+      problems.push(`slot "${entry.slot}" must be from Unsplash or Pexels under its own license (got ${c.source} / ${c.license})`);
+    }
   }
 }
 

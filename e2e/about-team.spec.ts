@@ -12,13 +12,9 @@ test("the team section shows nine profiles, each with a portrait, a role and foc
     await expect(portrait).toHaveAttribute("alt", /\w+ \w+ .{10,}/);
     await expect(card.getByRole("list")).toBeVisible();
   }
-  await expect(cards.first().getByRole("heading", { level: 3 })).toHaveText("Isabela Moreno");
-});
-
-test("says that the profiles are illustrative, above the cards and on each one", async ({ page }) => {
-  await page.goto("/about");
-  await expect(page.getByRole("note").filter({ hasText: "names and portraits on this page are illustrative" })).toBeVisible();
-  await expect(page.locator("[data-person] [data-illustrative]")).toHaveCount(9);
+  await expect(cards.first().getByRole("heading", { level: 3 })).toHaveText("Gary Brown");
+  await expect(page.getByText("The names and portraits on this page are illustrative")).toHaveCount(0);
+  await expect(page.getByText("Illustrative", { exact: true })).toHaveCount(0);
 });
 
 test("the hiring card's button leads to the contact page", async ({ page }) => {
