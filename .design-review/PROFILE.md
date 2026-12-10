@@ -56,8 +56,6 @@ states 8, accessibility 6, consistency 2, copy 3, motion 1.
   fields are outlined with a ring (a box-shadow) at 3.5:1 or better.
 - Run the captures against a production build (`npm run build`, `next start`); the scroll reveals and the
   hero differ in development.
-- The team profiles on About are stand-ins (`illustrative: true`). They are labelled on the page; the
-  owner decides whether to replace or remove them before launch.
 
 ## Score history
 

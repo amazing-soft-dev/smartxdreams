@@ -4,15 +4,24 @@ import data from "./photos.json";
 /**
  * Photo registry. Every photo in public/images has exactly one entry here with its credit, and pages use it
  * through <Photo slot="..." /> exactly once (npm run check:images enforces both).
- * Only the Unsplash License and the Pexels License are accepted; see docs/images.md.
+ * Stock photos use the Unsplash License or the Pexels License. Team portraits are owned by the studio.
+ * See docs/images.md.
  */
-export const creditSchema = z.object({
+const stockCreditSchema = z.object({
   photographer: z.string().min(1),
   profileUrl: z.url(),
   photoUrl: z.url(),
   source: z.enum(["unsplash", "pexels"]),
   license: z.enum(["Unsplash License", "Pexels License"]),
 });
+
+const studioCreditSchema = z.object({
+  photographer: z.literal("SmartxDreams"),
+  source: z.literal("studio"),
+  license: z.literal("Owned by SmartxDreams"),
+});
+
+export const creditSchema = z.union([stockCreditSchema, studioCreditSchema]);
 
 export const photoSchema = z
   .object({
