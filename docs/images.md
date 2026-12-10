@@ -1,6 +1,6 @@
 # Images
 
-Photos come from **Unsplash** and **Pexels** only. Product hero visuals are code-built mockups, not photos.
+Stock photos come from **Unsplash** and **Pexels** only. Team portraits are photographs owned by SmartxDreams. Product hero visuals are code-built mockups, not photos.
 
 ## License rules
 
@@ -17,7 +17,7 @@ Photos come from **Unsplash** and **Pexels** only. Product hero visuals are code
    - `slot`: a kebab-case id, for example `home-step-1`
    - `src`: the public path, `/images/<area>/<slot>.jpg`
    - `alt`: what the photo shows, for screen readers; or `"decorative": true` with an empty `alt`
-   - `credit`: photographer name, profile URL, photo URL, `source` (`unsplash` or `pexels`) and `license` (`Unsplash License` or `Pexels License`)
+   - `credit`: photographer name, profile URL, photo URL, `source` (`unsplash` or `pexels`) and `license` (`Unsplash License` or `Pexels License`). A team portrait instead uses `source: "studio"` and `license: "Owned by SmartxDreams"`, with photographer `SmartxDreams`, and lives under `public/images/team/`.
 4. Use it once, with `<Photo slot="<slot>" sizes="..." />`. `Photo` is for server components: it imports the whole registry. A client component takes the photo as a prop instead: a server component resolves it with `photoImageData(slot)` and the client component renders `<PhotoImage photo={...} />`, as Home's process steps do. `src/content/client-boundary.test.ts` fails if a client module imports the registry.
 5. Run `npm run images` (WebP variants for the static export) and `npm run check:images`.
 
@@ -32,7 +32,7 @@ The server build resizes photos on request with the Next.js optimizer. The stati
 
 ## What `npm run check:images` enforces
 
-- Every file in `public/images` has exactly one registry entry with a credit, and every entry points to a file that exists.
+- Every file in `public/images` has exactly one registry entry with a credit, and every entry points to a file that exists. Stock photos credit Unsplash or Pexels. Team portraits credit SmartxDreams as the owner and live under `/images/team/`.
 - Every registered slot is used exactly once (`slot="<id>"`) in `src/`. A photo can be registered ahead of its page with `"pending": true`; it may stay unused until the page issue removes the flag, and using a pending slot fails the check.
 - Nothing in `src/` points at `/images/...` directly; photos go through `<Photo slot />`.
 
